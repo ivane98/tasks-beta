@@ -43,7 +43,7 @@ class RegisterUser extends Command
             foreach ($validator->errors()->all() as $error) {
                 $this->error($error);
             }
-            return 1; 
+            return 1;
         }
 
         User::create([
@@ -52,6 +52,6 @@ class RegisterUser extends Command
         ]);
 
         $this->info("User {$email} created successfully!");
-        return 0; 
+        return 0;
     }
 }

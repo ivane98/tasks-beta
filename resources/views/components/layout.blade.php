@@ -10,7 +10,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body class="p-10">
+<body class="p-10 h-[1024px]">
     {{ $slot }}
 </body>
 

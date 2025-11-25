@@ -13,18 +13,20 @@ class SessionController extends Controller
     }
 
     public function store(){
-        // $attributes = request()->validate([
-        //     'email' => ['required', 'email'],
-        //     'password' => ['required', 'min:4']
-        // ]);
+        $attributes = request()->validate([
+            'email' => ['required', 'email'],
+            'password' => ['required', 'min:4']
+        ]);
 
-        // if (!Auth::attempt($attributes)) {
-        //     throw ValidationException::withMessages([
-        //         'email' => 'sorry, those credentials do not match'
-        //     ]);
-        // }
+        if (!Auth::attempt($attributes)) {
+            throw ValidationException::withMessages([
+                'email' => 'sorry, those credentials do not match'
+            ]);
+        }
 
-        // request()->session()->regenerate();
+        // Auth::attempt($attributes);
+
+        request()->session()->regenerate();
 
         return redirect('/tasks');
     }

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\LoginUserRequest;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -14,15 +15,9 @@ class SessionController extends Controller
         return view('tasks.login');
     }
 
-    public function store()
+    public function store(LoginUserRequest $request)
     {
-        $attributes = request()->validate([
-    'email' => ['required', 'email', 'exists:users,email'],
-    'password' => ['required', 'min:4']
-], [
-    'email.exists' => 'This email is not registered',
-]);
-
+        $attributes = $request->validated();
 
         if (!Auth::attempt($attributes)) {
             return back()->withErrors([

@@ -7,5 +7,9 @@ use Illuminate\Support\Facades\Route;
 Route::controller(TaskController::class)->group(function () {
     Route::get('/tasks', 'index');
 });
-Route::get('/login', [SessionController::class, 'create'])->name('login');
-Route::post('/login', [SessionController::class, 'store']);
+
+Route::controller(SessionController::class)->group(function () {
+    Route::get('/login', 'create')->name('login');
+    Route::post('/login', 'store')->name('login.store');
+});
+

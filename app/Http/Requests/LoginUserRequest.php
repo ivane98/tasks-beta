@@ -27,7 +27,8 @@ class LoginUserRequest extends FormRequest
         ];
     }
 
-    public function messages() {
+    public function messages()
+    {
         return [
             'email.exists' => 'This email is not registered',
         ];
